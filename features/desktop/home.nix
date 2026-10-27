@@ -12,9 +12,8 @@
     imv
     qalculate-gtk
     thunar
+    vesktop
   ];
-
-  services.copyq.enable = true;
 
   gtk = {
     enable = true;
