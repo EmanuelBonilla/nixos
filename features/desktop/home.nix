@@ -13,6 +13,7 @@
     qalculate-gtk
     thunar
     vesktop
+    signal-desktop
   ];
 
   gtk = {
