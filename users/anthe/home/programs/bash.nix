@@ -80,6 +80,10 @@
       f = ''basename "$PWD"'';
       # Alias to enter nix development shell
       nd = "nix develop";
+      # log today user
+      log = ''while read -r -e -p "log > " line; do logger -t "$(whoami)" "$line"; done'';
+      # gen log of today to file
+      gen-log-today = ''journalctl -t "$(whoami)" --since today -o short-iso >> "logs/$(date +%F).log"'';
     };
   };
 }
