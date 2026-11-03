@@ -4,7 +4,7 @@
     enable = true;
     settings = {
       user = {
-        name = "Anthe";
+        name = "EmanuelBonilla";
         email = "eldiegoemanuel@gmail.com";
       };
       init.defaultBranch = "main";
