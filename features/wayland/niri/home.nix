@@ -13,8 +13,8 @@
   services.swaync = {
     enable = true;
     settings = {
-      timeout = 20;
-      timeout-low = 10;
+      timeout = 0;
+      timeout-low = 0;
       timeout-critical = 0;
     };
   };
