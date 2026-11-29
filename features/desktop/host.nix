@@ -1,5 +1,7 @@
 { pkgs, ... }:
 {
+  programs.dconf.enable = true;
+
   programs.obs-studio = {
     enable = true;
     enableVirtualCamera = true;

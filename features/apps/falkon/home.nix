@@ -1,7 +1,7 @@
 { inputs, pkgs, ... }:
 let
   pkgs25 = import inputs.nixos25_05 {
-    system = pkgs.system;
+    system = pkgs.stdenv.hostPlatform.system;
     config.allowUnfree = true;
   };
 in

@@ -4,7 +4,8 @@
     enable = true;
     settings = {
       font_family = "Maple Mono NF";
-      font_size = 12.0;
+      font_size = 18.0;
+      background_opacity = 1;
     };
   };
 }

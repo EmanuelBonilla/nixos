@@ -22,5 +22,6 @@
     snx-rs
     jq
     antigravity-hub
+    crates-tui
   ];
 }
