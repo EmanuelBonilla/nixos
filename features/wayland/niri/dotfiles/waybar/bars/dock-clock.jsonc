@@ -1,0 +1,15 @@
+{
+  "name": "dock-clock",
+  "layer": "top",
+  "position": "top",
+  "height": 43,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "spacing": 0,
+  "exclusive": false,
+  "fixed-center": true,
+  "modules-left": [],
+  "modules-center": ["clock"],
+  "modules-right": []
+}

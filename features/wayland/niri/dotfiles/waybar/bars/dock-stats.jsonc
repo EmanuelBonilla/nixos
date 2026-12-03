@@ -1,0 +1,15 @@
+{
+  "name": "dock-stats",
+  "margin-left": 380,
+  "margin-right": 0,
+  "modules-left": [
+    "cpu",
+    "memory",
+    "disk",
+    "temperature",
+    "custom/gpu",
+    "battery"
+  ],
+  "modules-center": [],
+  "modules-right": []
+}

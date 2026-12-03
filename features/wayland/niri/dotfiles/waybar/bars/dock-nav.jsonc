@@ -1,0 +1,12 @@
+{
+  "name": "dock-nav",
+  "margin-left": 10,
+  "margin-right": 0,
+  "modules-left": [
+    "custom/logo",
+    "niri/workspaces",
+    "niri/window"
+  ],
+  "modules-center": [],
+  "modules-right": []
+}

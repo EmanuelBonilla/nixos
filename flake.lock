@@ -153,16 +153,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795888199,
-        "narHash": "sha256-5BmU74JSuPOWYB+yV8auSMXwGUfHwbFTVuTAdLVfFms=",
+        "lastModified": 1795991828,
+        "narHash": "sha256-JPT2crvQbiwJF7EuSaQSz9YFYoJmjDzf65zibcaDHyQ=",
         "owner": "noema-rs",
         "repo": "nixpkgs-browser",
-        "rev": "23fdeffe923390cfbadac149bb11858d4117a19d",
+        "rev": "0355c2d552524be936f057c5d67b136fedc1901d",
         "type": "github"
       },
       "original": {
         "owner": "noema-rs",
-        "ref": "v0.1.0",
+        "ref": "v0.2.0",
         "repo": "nixpkgs-browser",
         "type": "github"
       }
@@ -190,16 +190,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795921658,
-        "narHash": "sha256-RpogZyxv9n9HcRuq3a0WMFDDqBD/tyFZwCFU1jLTlNU=",
+        "lastModified": 1795991780,
+        "narHash": "sha256-MYeVdozEvdczyk4aVJnoMY+pOYMPbXv3aOkKi6l7nZs=",
         "owner": "noema-rs",
         "repo": "nvlt",
-        "rev": "56534b9af3a7f72707b74fef74c127d412b4c781",
+        "rev": "2692816b9ef6a71ecaf24ac75a752bbed4a6c197",
         "type": "github"
       },
       "original": {
         "owner": "noema-rs",
-        "ref": "v0.1.54",
+        "ref": "v0.2.0",
         "repo": "nvlt",
         "type": "github"
       }

@@ -20,7 +20,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nvlt = {
-      url = "github:noema-rs/nvlt/v0.1.54";
+      url = "github:noema-rs/nvlt/v0.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     niri-float-sticky = {
@@ -28,7 +28,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs-browser = {
-      url = "github:noema-rs/nixpkgs-browser/v0.1.0";
+      url = "github:noema-rs/nixpkgs-browser/v0.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

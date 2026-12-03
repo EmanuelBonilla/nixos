@@ -5,48 +5,20 @@
     waybar
     swaylock
     eww
+    fuzzel
     libnotify
+    jq
     inputs.niri-float-sticky.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
-  programs.fuzzel = {
-    enable = true;
-    settings = {
-      main = {
-        font = "Maple Mono NF:size=12";
-        terminal = "kitty";
-        prompt = "";
-        layer = "overlay";
-        anchor = "center";
-        width = 40;
-        lines = 10;
-        "horizontal-pad" = 40;
-        "vertical-pad" = 8;
-        "inner-pad" = 4;
-        "icons-enabled" = "yes";
-        "sort-result" = "yes";
-      };
-      colors = {
-        background = "1e1e2ee6";
-        text = "cdd6f4ff";
-        message = "a6adc8ff";
-        prompt = "89b4faff";
-        placeholder = "585b70ff";
-        input = "cdd6f4ff";
-        match = "cba6f7ff";
-        selection = "313244f2";
-        "selection-text" = "cdd6f4ff";
-        "selection-match" = "89b4faff";
-        border = "585b7099";
-        counter = "6c7086ff";
-      };
-      border = {
-        width = 2;
-        radius = 12;
-        "selection-radius" = 6;
-      };
-    };
+  xdg.configFile = {
+    "niri".source = ./dotfiles/niri;
+    "waybar".source = ./dotfiles/waybar;
+    "eww".source = ./dotfiles/eww;
+    "fuzzel/fuzzel.ini".source = ./dotfiles/fuzzel/fuzzel.ini;
+    "fuzzel/waybar-popup.ini".source = ./dotfiles/fuzzel/waybar-popup.ini;
   };
+
   services.cliphist.enable = true;
   services.swaync = {
     enable = true;
@@ -54,6 +26,23 @@
       timeout = 0;
       timeout-low = 0;
       timeout-critical = 0;
+      widgets = [ "title" "dnd" "notifications" ];
     };
+    style = ''
+      * { font-family: "Maple Mono NF", monospace; border-radius: 0; box-shadow: none; }
+      .control-center { background: #2b2b2b; border: 1px solid #444444; padding: 8px; }
+      .widget-title, .widget-dnd, .widget-label { color: #cccccc; background: transparent; }
+      .widget-title > button, .widget-dnd > switch { background: #3c3c3c; color: #cccccc; border: 1px solid #444444; border-radius: 0; }
+      .widget-title > button:hover { background: #ffffff; color: #2b2b2b; }
+      .notification-row { outline: none; margin: 4px 0; }
+      .notification { background: #3c3c3c; border: 1px solid #444444; border-radius: 0; padding: 0; }
+      .notification-content { background: transparent; color: #cccccc; padding: 8px; }
+      .summary { color: #ffffff; font-weight: 500; }
+      .time, .body { color: #cccccc; }
+      .close-button { background: #3c3c3c; color: #cccccc; border-radius: 0; border: 1px solid #444444; }
+      .close-button:hover { background: #ffffff; color: #2b2b2b; }
+      .notification-default-action, .notification-action { background: transparent; color: #cccccc; border-radius: 0; }
+      .notification-default-action:hover, .notification-action:hover { background: #444444; }
+    '';
   };
 }

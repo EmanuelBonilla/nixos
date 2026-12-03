@@ -1,0 +1,39 @@
+// Window rules.
+// https://niri-wm.github.io/niri/Configuration:-Window-Rules
+
+// Work around WezTerm's initial configure bug
+// by setting an empty default-column-width.
+window-rule {
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    default-column-width {}
+}
+
+// PiP (Firefox / Zen): open floating. app-id + title on one match line = AND.
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    match app-id=r#"zen$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// Kitty only: soft opacity + don't draw border as a solid rect behind glass.
+// window-rule {
+//     match app-id=r#"^kitty$"#
+//     opacity 0.8
+//     draw-border-with-background false
+// }
+
+
+// Zen only: soft opacity + don't draw border as a solid rect behind glass.
+// window-rule {
+//     match app-id=r#"^zen$"#
+//     opacity 1 
+//     draw-border-with-background false
+// }
+
+// Example: block out two password managers from screen capture.
+/-window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+
+    block-out-from "screen-capture"
+}

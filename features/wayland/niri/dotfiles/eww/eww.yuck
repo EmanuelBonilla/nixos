@@ -1,0 +1,287 @@
+;; Waybar quick-setting popups (niri)
+
+(defwidget slider-row [label value onchange]
+  (box :class "row"
+    :orientation "v"
+    :spacing 2
+    (label :class "row-label" :text label :visible { label != "" })
+    (scale :min 0 :max 100 :value value :hexpand true :onchange onchange)))
+
+(defwidget action-btn [label onclick]
+  (button :class "action" :onclick onclick (label :text label)))
+
+(defwidget power-action [class icon label onclick]
+  (button :class { "action power-btn " + class } :onclick onclick
+    (box :orientation "h" :spacing 8
+      (label :class "power-icon" :text icon)
+      (label :class "power-label" :text label))))
+
+(defwidget pick-btn [label onclick]
+  (box :visible { label != "" }
+    (button :class "net-btn" :onclick onclick (label :text label :limit-width 32))))
+
+(defwidget bt-row [idx label]
+  (box :class "bt-row" :orientation "h" :spacing 4 :visible { label != "" }
+    (button :class "net-btn" :hexpand true
+      :onclick { "scripts/bt-connect-index.sh " + idx }
+      (label :text label :limit-width 26))
+    (button :class "mini-btn"
+      :onclick { "scripts/bt-forget-index.sh " + idx }
+      (label :text "×"))))
+
+;; Transparent layer behind popups — click outside to close
+(defwindow popup-dismiss
+  :monitor 0
+  :focusable false
+  :stacking "overlay"
+  :geometry (geometry :anchor "top left" :x "0px" :y "0px" :width "100%" :height "100%")
+  (eventbox :class "dismiss-backdrop" :onclick "scripts/dismiss.sh"))
+
+;; --- Variables ---
+
+(defpoll brightness :interval "800ms" :initial "0" "scripts/brightness-get.sh")
+
+(defpoll sink_vol :interval "800ms" :initial "0" "scripts/audio-sink-vol-get.sh")
+(defpoll source_vol :interval "800ms" :initial "0" "scripts/audio-source-vol-get.sh")
+(defpoll sink_l :interval "1s" :initial "0" "scripts/audio-sink-l-get.sh")
+(defpoll sink_r :interval "1s" :initial "0" "scripts/audio-sink-r-get.sh")
+(defpoll sink_muted :interval "1s" :initial "false" "scripts/audio-sink-mute-get.sh")
+(defpoll source_muted :interval "1s" :initial "false" "scripts/audio-source-mute-get.sh")
+
+(defpoll sink_n0 :interval "2s" :initial "" "scripts/audio-sink-n-label-get.sh 0")
+(defpoll sink_n1 :interval "2s" :initial "" "scripts/audio-sink-n-label-get.sh 1")
+(defpoll sink_n2 :interval "2s" :initial "" "scripts/audio-sink-n-label-get.sh 2")
+(defpoll sink_n3 :interval "2s" :initial "" "scripts/audio-sink-n-label-get.sh 3")
+
+(defpoll source_n0 :interval "2s" :initial "" "scripts/audio-source-n-label-get.sh 0")
+(defpoll source_n1 :interval "2s" :initial "" "scripts/audio-source-n-label-get.sh 1")
+(defpoll source_n2 :interval "2s" :initial "" "scripts/audio-source-n-label-get.sh 2")
+(defpoll source_n3 :interval "2s" :initial "" "scripts/audio-source-n-label-get.sh 3")
+
+(defpoll app0_label :interval "1s" :initial "" "scripts/audio-app-n-label-get.sh 0")
+(defpoll app1_label :interval "1s" :initial "" "scripts/audio-app-n-label-get.sh 1")
+(defpoll app2_label :interval "1s" :initial "" "scripts/audio-app-n-label-get.sh 2")
+(defpoll app0_vol :interval "800ms" :initial "0" "scripts/audio-app-n-vol-get.sh 0")
+(defpoll app1_vol :interval "800ms" :initial "0" "scripts/audio-app-n-vol-get.sh 1")
+(defpoll app2_vol :interval "800ms" :initial "0" "scripts/audio-app-n-vol-get.sh 2")
+
+(defpoll wifi_enabled :interval "2s" :initial "false" "scripts/wifi-enabled-get.sh")
+(defpoll wifi_ssid :interval "2s" :initial "" "scripts/wifi-ssid-get.sh")
+(defpoll wifi_n0 :interval "3s" :initial "" "scripts/wifi-n-label-get.sh 0")
+(defpoll wifi_n1 :interval "3s" :initial "" "scripts/wifi-n-label-get.sh 1")
+(defpoll wifi_n2 :interval "3s" :initial "" "scripts/wifi-n-label-get.sh 2")
+(defpoll wifi_n3 :interval "3s" :initial "" "scripts/wifi-n-label-get.sh 3")
+(defpoll wifi_n4 :interval "3s" :initial "" "scripts/wifi-n-label-get.sh 4")
+(defpoll wifi_n5 :interval "3s" :initial "" "scripts/wifi-n-label-get.sh 5")
+
+(defpoll bt_power :interval "2s" :initial "false" "scripts/bt-powered-get.sh")
+(defpoll bt_d0 :interval "2s" :initial "" "scripts/bt-device-label-get.sh 0")
+(defpoll bt_d1 :interval "2s" :initial "" "scripts/bt-device-label-get.sh 1")
+(defpoll bt_d2 :interval "2s" :initial "" "scripts/bt-device-label-get.sh 2")
+(defpoll bt_d3 :interval "2s" :initial "" "scripts/bt-device-label-get.sh 3")
+(defpoll bt_d4 :interval "2s" :initial "" "scripts/bt-device-label-get.sh 4")
+(defpoll bt_d5 :interval "2s" :initial "" "scripts/bt-device-label-get.sh 5")
+(defpoll bt_d6 :interval "2s" :initial "" "scripts/bt-device-label-get.sh 6")
+(defpoll bt_d7 :interval "2s" :initial "" "scripts/bt-device-label-get.sh 7")
+
+(defpoll clip_count :interval "2s" :initial "0" "scripts/clipboard-count-get.sh")
+
+(defpoll noti_count :interval "2s" :initial "0" "scripts/noti-count-get.sh")
+(defpoll noti_dnd :interval "2s" :initial "false" "scripts/noti-dnd-get.sh")
+(defpoll clip_n0 :interval "2s" :initial "" "scripts/clipboard-n-label-get.sh 0")
+(defpoll clip_n1 :interval "2s" :initial "" "scripts/clipboard-n-label-get.sh 1")
+(defpoll clip_n2 :interval "2s" :initial "" "scripts/clipboard-n-label-get.sh 2")
+(defpoll clip_n3 :interval "2s" :initial "" "scripts/clipboard-n-label-get.sh 3")
+(defpoll clip_n4 :interval "2s" :initial "" "scripts/clipboard-n-label-get.sh 4")
+(defpoll clip_n5 :interval "2s" :initial "" "scripts/clipboard-n-label-get.sh 5")
+(defpoll clip_n6 :interval "2s" :initial "" "scripts/clipboard-n-label-get.sh 6")
+(defpoll clip_n7 :interval "2s" :initial "" "scripts/clipboard-n-label-get.sh 7")
+(defpoll clip_n8 :interval "2s" :initial "" "scripts/clipboard-n-label-get.sh 8")
+(defpoll clip_n9 :interval "2s" :initial "" "scripts/clipboard-n-label-get.sh 9")
+
+;; --- Widgets ---
+
+(defwidget power-menu []
+  (box :class "popup" :orientation "v" :spacing 4
+    (box :orientation "v" :spacing 4
+      (power-action :class "logout" :icon "󰍃" :label "Log out"
+        :onclick "scripts/power-action.sh logout")
+      (power-action :class "suspend" :icon "󰤄" :label "Suspend"
+        :onclick "scripts/power-action.sh suspend")
+      (power-action :class "restart" :icon "󰑐" :label "Restart"
+        :onclick "scripts/power-action.sh reboot")
+      (power-action :class "poweroff" :icon "󰐥" :label "Power off"
+        :onclick "scripts/power-action.sh poweroff"))))
+
+(defwidget brightness-popup []
+  (box :class "popup" :orientation "v" :spacing 4
+    (slider-row :label ""
+      :value brightness
+      :onchange "scripts/brightness-set.sh {}")))
+
+(defwidget audio-popup []
+  (box :class "popup popup-wide" :orientation "v" :spacing 6
+    (label :class "section" :text "Output device")
+    (pick-btn :label sink_n0 :onclick "scripts/audio-set-default-sink-index.sh 0")
+    (pick-btn :label sink_n1 :onclick "scripts/audio-set-default-sink-index.sh 1")
+    (pick-btn :label sink_n2 :onclick "scripts/audio-set-default-sink-index.sh 2")
+    (pick-btn :label sink_n3 :onclick "scripts/audio-set-default-sink-index.sh 3")
+    (slider-row :label "Volume"
+      :value sink_vol
+      :onchange "scripts/audio-sink-vol-set.sh {}")
+    (slider-row :label "Left"
+      :value sink_l
+      :onchange "scripts/audio-sink-l-set.sh {}")
+    (slider-row :label "Right"
+      :value sink_r
+      :onchange "scripts/audio-sink-r-set.sh {}")
+    (action-btn :label { sink_muted == "true" ? "Unmute output" : "Mute output" }
+      :onclick "scripts/audio-toggle-sink-mute.sh")
+    (label :class "section" :text "Input device")
+    (pick-btn :label source_n0 :onclick "scripts/audio-set-default-source-index.sh 0")
+    (pick-btn :label source_n1 :onclick "scripts/audio-set-default-source-index.sh 1")
+    (pick-btn :label source_n2 :onclick "scripts/audio-set-default-source-index.sh 2")
+    (pick-btn :label source_n3 :onclick "scripts/audio-set-default-source-index.sh 3")
+    (slider-row :label "Mic"
+      :value source_vol
+      :onchange "scripts/audio-source-vol-set.sh {}")
+    (action-btn :label { source_muted == "true" ? "Unmute mic" : "Mute mic" }
+      :onclick "scripts/audio-toggle-source-mute.sh")
+    (label :class "section" :text "Apps")
+    (box :visible { app0_label != "" } :orientation "v"
+      (slider-row :label app0_label :value app0_vol :onchange "scripts/audio-app-n-vol-set.sh 0 {}"))
+    (box :visible { app1_label != "" } :orientation "v"
+      (slider-row :label app1_label :value app1_vol :onchange "scripts/audio-app-n-vol-set.sh 1 {}"))
+    (box :visible { app2_label != "" } :orientation "v"
+      (slider-row :label app2_label :value app2_vol :onchange "scripts/audio-app-n-vol-set.sh 2 {}"))
+    (action-btn :label "Advanced" :onclick "pavucontrol &")))
+
+(defwidget wifi-net-btn [n label]
+  (box :visible { label != "" }
+    (button :class "net-btn"
+      :onclick { "scripts/wifi-connect-index.sh " + n }
+      (label :text label :limit-width 28))))
+
+(defwidget wifi-popup []
+  (box :class "popup" :orientation "v" :spacing 6
+    (label :class "sub" :text { wifi_enabled == "true" ? ("Connected · " + wifi_ssid) : "Wi‑Fi off" })
+    (box :orientation "h" :spacing 6
+      (action-btn :label { wifi_enabled == "true" ? "Turn off" : "Turn on" }
+        :onclick "scripts/wifi-toggle.sh")
+      (action-btn :label "Disconnect" :onclick "scripts/wifi-disconnect.sh"))
+    (action-btn :label "Rescan" :onclick "scripts/wifi-rescan.sh")
+    (wifi-net-btn :n "0" :label wifi_n0)
+    (wifi-net-btn :n "1" :label wifi_n1)
+    (wifi-net-btn :n "2" :label wifi_n2)
+    (wifi-net-btn :n "3" :label wifi_n3)
+    (wifi-net-btn :n "4" :label wifi_n4)
+    (wifi-net-btn :n "5" :label wifi_n5)
+    (action-btn :label "Advanced…" :onclick "kitty -e nmtui &")))
+
+(defwidget bt-popup []
+  (box :class "popup" :orientation "v" :spacing 6
+    (box :orientation "h" :spacing 6
+      (action-btn :label { bt_power == "true" ? "Turn off" : "Turn on" }
+        :onclick "scripts/bt-toggle-power.sh")
+      (action-btn :label "Scan" :onclick "scripts/bt-scan.sh"))
+    (label :class "sub" :text "● connected  ○ paired  + nearby")
+    (bt-row :idx "0" :label bt_d0)
+    (bt-row :idx "1" :label bt_d1)
+    (bt-row :idx "2" :label bt_d2)
+    (bt-row :idx "3" :label bt_d3)
+    (bt-row :idx "4" :label bt_d4)
+    (bt-row :idx "5" :label bt_d5)
+    (bt-row :idx "6" :label bt_d6)
+    (bt-row :idx "7" :label bt_d7)
+    (action-btn :label "Advanced…" :onclick "scripts/bt-advanced.sh")))
+
+(defwidget clip-row [idx label]
+  (box :class "bt-row" :orientation "h" :spacing 4 :visible { label != "" }
+    (button :class "net-btn" :hexpand true
+      :onclick { "scripts/clipboard-select-index.sh " + idx }
+      (label :text label :limit-width 30))
+    (button :class "mini-btn"
+      :onclick { "scripts/clipboard-remove-index.sh " + idx }
+      (label :text "×"))))
+
+(defwidget notifications-popup []
+  (box :class "popup" :orientation "v" :spacing 6
+    (label :class "sub" :text { "Notifications · " + noti_count + (noti_dnd == "true" ? " · DND" : "") })
+    (box :orientation "h" :spacing 6
+      (action-btn :label { noti_dnd == "true" ? "DND on" : "DND off" } :onclick "scripts/noti-toggle-dnd.sh")
+      (action-btn :label "Clear all" :onclick "scripts/noti-clear.sh"))
+    (action-btn :label "Open panel" :onclick "scripts/noti-open-panel.sh")))
+
+(defwidget clipboard-popup []
+  (box :class "popup" :orientation "v" :spacing 6
+    (label :class "sub" :text { clip_count + " items · click to copy" })
+    (box :orientation "h" :spacing 6
+      (action-btn :label "Refresh" :onclick "scripts/clipboard-refresh.sh")
+      (action-btn :label "Clear all" :onclick "scripts/clipboard-clear.sh"))
+    (clip-row :idx "0" :label clip_n0)
+    (clip-row :idx "1" :label clip_n1)
+    (clip-row :idx "2" :label clip_n2)
+    (clip-row :idx "3" :label clip_n3)
+    (clip-row :idx "4" :label clip_n4)
+    (clip-row :idx "5" :label clip_n5)
+    (clip-row :idx "6" :label clip_n6)
+    (clip-row :idx "7" :label clip_n7)
+    (clip-row :idx "8" :label clip_n8)
+    (clip-row :idx "9" :label clip_n9)
+    (action-btn :label "Browse all…" :onclick "scripts/clipboard-open-picker.sh")))
+
+;; Vertical offset from top of monitor (:y 0px matches Waybar dock on this setup)
+(defwindow power-menu
+  :monitor 0
+  :focusable false
+  :stacking "overlay"
+  :geometry (geometry :anchor "top left" :y "0px" :width "220px")
+  (power-menu))
+
+(defwindow brightness-popup
+  :monitor 0
+  :focusable true
+  :unfocus-close true
+  :stacking "overlay"
+  :geometry (geometry :anchor "top right" :y "0px" :width "240px")
+  (brightness-popup))
+
+(defwindow audio-popup
+  :monitor 0
+  :focusable true
+  :unfocus-close true
+  :stacking "overlay"
+  :geometry (geometry :anchor "top right" :y "0px" :width "320px")
+  (audio-popup))
+
+(defwindow wifi-popup
+  :monitor 0
+  :focusable true
+  :unfocus-close true
+  :stacking "overlay"
+  :geometry (geometry :anchor "top right" :y "0px" :width "280px")
+  (wifi-popup))
+
+(defwindow bt-popup
+  :monitor 0
+  :focusable true
+  :unfocus-close true
+  :stacking "overlay"
+  :geometry (geometry :anchor "top right" :y "0px" :width "300px")
+  (bt-popup))
+
+(defwindow notifications-popup
+  :monitor 0
+  :focusable true
+  :unfocus-close true
+  :stacking "overlay"
+  :geometry (geometry :anchor "top right" :y "0px" :width "360px")
+  (notifications-popup))
+
+(defwindow clipboard-popup
+  :monitor 0
+  :focusable true
+  :unfocus-close true
+  :stacking "overlay"
+  :geometry (geometry :anchor "top right" :y "0px" :width "320px")
+  (clipboard-popup))

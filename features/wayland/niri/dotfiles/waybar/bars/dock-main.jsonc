@@ -1,0 +1,31 @@
+{
+  "name": "main",
+  "layer": "top",
+  "position": "top",
+  "height": 36,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "spacing": 0,
+  "exclusive": true,
+  "fixed-center": false,
+  "modules-left": [
+    "custom/logo",
+    "group/workspaces",
+    "group/stats"
+  ],
+  "modules-center": ["niri/window"],
+  "modules-right": [
+    "mpris",
+    "tray",
+    "backlight",
+    "custom/volume",
+    "custom/bluetooth",
+    "custom/network",
+    "custom/airplane",
+    "custom/clipboard",
+    "custom/lang",
+    "custom/notifications",
+    "clock"
+  ]
+}

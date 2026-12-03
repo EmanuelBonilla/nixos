@@ -1,0 +1,10 @@
+{
+  "name": "dock-tray",
+  "margin-left": 0,
+  "margin-right": 300,
+  "modules-left": [],
+  "modules-center": [],
+  "modules-right": [
+    "tray"
+  ]
+}

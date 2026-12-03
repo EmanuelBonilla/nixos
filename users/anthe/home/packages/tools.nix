@@ -23,5 +23,6 @@
     jq
     antigravity-hub
     crates-tui
+    pavucontrol
   ];
 }

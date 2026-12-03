@@ -1,0 +1,23 @@
+{
+  "name": "dock-quick",
+  "layer": "top",
+  "position": "top",
+  "height": 43,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "spacing": 0,
+  "exclusive": true,
+  "modules-left": [],
+  "modules-center": [],
+  "modules-right": [
+    "mpris",
+    "tray",
+    "backlight",
+    "custom/volume",
+    "custom/bluetooth",
+    "custom/network",
+    "custom/airplane",
+    "custom/clipboard"
+  ]
+}

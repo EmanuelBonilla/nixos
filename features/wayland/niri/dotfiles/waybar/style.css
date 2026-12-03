@@ -1,0 +1,317 @@
+/* ============================================================
+   Waybar — estilo dwm plano
+   ------------------------------------------------------------
+   · sin bordes redondeados, sombras, transiciones ni animaciones
+   · módulos transparentes: solo texto; único fondo = barra
+   · separadores duros de 1px entre módulos
+   · fuente monoespaciada compacta (12px, peso medio, sin negritas)
+   · estados activos/críticos: bloque sólido blanco + texto oscuro
+   · estados inactivos/deshabilitados: gris apagado
+   ============================================================ */
+
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "Maple Mono NF", monospace;
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 0;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  transition: none;
+  animation: none;
+}
+
+/* --- BARRA: gris oscuro sólido, sin transparencia --- */
+window#waybar {
+  background-color: #2b2b2b;
+  color: #cccccc;
+  border: none;
+  box-shadow: none;
+}
+
+/* --- SECCIONES --- */
+.modules-left,
+.modules-center,
+.modules-right {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+.modules-left {
+  margin-left: 0;
+}
+
+.modules-right {
+  margin-right: 0;
+}
+
+.modules-left > widget,
+.modules-right > widget {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+/* Quitamos el separador extra del logo */
+.modules-left > widget:first-child {
+  border-right: none;
+}
+
+/* --- Estilo general de TODOS los módulos: solo texto, sin fondo --- */
+#mpris,
+#clock,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#custom-gpu,
+#backlight,
+#custom-volume,
+#custom-bluetooth,
+#custom-network,
+#custom-airplane,
+#custom-clipboard,
+#custom-lang,
+#custom-notifications,
+#battery,
+#tray {
+  background: transparent;
+  padding: 0 4px;
+  margin: 0;
+  color: #cccccc;
+}
+
+/* --- LOGOTIPO: bloque sólido cuadrado, sin redondeo; hover invierte --- */
+#custom-logo {
+  color: #ffffff;
+  background-color: #3c3c3c;
+  font-size: 20px; /* icono NixOS más grande */
+  padding: 0 12px; /* espaciado simétrico: centrado en el bloque */
+}
+
+#custom-logo:hover {
+  color: #2b2b2b;
+  background-color: #ffffff;
+}
+
+/* --- WORKSPACES / TAGS --- */
+#group-workspaces {
+  padding: 0;
+  margin: 0;
+  border-right: 1px solid #444444; /* separador duro */
+}
+
+#group-stats {
+  padding: 0;
+  margin: 0;
+}
+
+#custom-ws {
+  padding: 0;
+  margin: 0;
+  min-width: 24px;
+  min-height: 24px;
+  font-size: 15px; /* números de workspace más grandes */
+}
+
+/* Inactivos: solo texto gris, sin fondo */
+#custom-ws.ws-btn,
+#custom-ws.ws-active {
+  color: #888888;
+  font-weight: 500;
+  padding: 0;
+  margin: 0;
+  min-width: 24px;
+  min-height: 24px;
+  font-size: 15px;
+}
+
+#custom-ws.ws-btn label,
+#custom-ws.ws-active label {
+  padding: 0;
+  margin: 0;
+}
+
+/* Tag activa: bloque rectangular sólido, sin redondeo */
+#custom-ws.ws-active {
+  color: #2b2b2b;
+  background: #ffffff;
+}
+
+#custom-ws.ws-active label {
+  color: #2b2b2b;
+}
+
+/* Inactiva al pasar el ratón: solo texto, sin fondo, sin animación */
+#custom-ws.ws-btn:not(.ws-active):hover {
+  color: #ffffff;
+  background: transparent;
+}
+
+/* --- VENTANA ACTIVA: solo texto blanco, sin fondo --- */
+.modules-left {
+  border-right: 1px solid #444444;
+}
+
+.modules-right {
+  border-left: 1px solid #444444;
+}
+
+#window {
+  color: #ffffff;
+  background: transparent;
+  font-weight: 500;
+  padding: 0 6px;
+  margin: 0;
+  min-width: 0;
+}
+
+#window label {
+  -GtkLabel-xalign: 0.5;
+  color: #ffffff;
+  background: transparent;
+}
+
+/* --- REPRODUCTOR MPRIS --- */
+#mpris {
+  color: #cccccc; /* mismo color que el resto de módulos */
+  padding: 0 4px;
+}
+
+#mpris.paused {
+  color: #888888;
+}
+
+#mpris.stopped {
+  color: #555555;
+  background-color: #444444; /* espacio vacío (nada sonando): color distinto */
+  padding: 0 4px;
+}
+
+/* --- RELOJ: numérico, sin iconos, sin fondo, texto blanco --- */
+#clock {
+  color: #ffffff;
+  font-weight: 500;
+  letter-spacing: 0;
+  padding: 0 6px;
+}
+
+/* --- SEPARADORES VERTICALES DUROS DE 1px ENTRE MÓDULOS --- */
+.modules-left #group-stats > widget:not(:last-child) label,
+.modules-center > widget:not(:last-child) label,
+.modules-right > widget:not(:last-child) label {
+  border-right: 1px solid #444444;
+  padding-right: 4px;
+  margin-right: 0;
+}
+
+/* --- MÓDULOS DE HARDWARE: texto plano, sin iconos, mismo color --- */
+#cpu { color: #cccccc; }
+#memory { color: #cccccc; }
+#disk { color: #cccccc; }
+#temperature { color: #cccccc; }
+#custom-gpu { color: #cccccc; }
+#backlight { color: #cccccc; }
+#custom-volume { color: #cccccc; }
+#custom-network { color: #cccccc; }
+#battery { color: #cccccc; }
+
+/* Estados críticos: bloque sólido blanco con texto oscuro */
+#cpu.critical,
+#memory.critical,
+#disk.critical,
+#temperature.critical,
+#battery.critical:not(.charging) {
+  color: #2b2b2b;
+  background: #ffffff;
+}
+
+/* Batería */
+#battery.charging,
+#battery.plugged { color: #ffffff; }
+#battery.warning:not(.charging) { color: #aaaaaa; }
+
+/* Estados inactivos/deshabilitados: gris apagado */
+#custom-volume.muted { color: #555555; }
+#custom-network.disconnected { color: #555555; }
+
+/* --- MÓDULOS PERSONALIZADOS --- */
+/* Modo avión / wifi apagado (activo): bloque blanco con texto oscuro */
+#custom-airplane.on {
+  color: #2b2b2b;
+  background: #ffffff;
+}
+
+/* Bluetooth: mismo color; activo → bloque blanco; apagado → gris apagado */
+#custom-bluetooth { color: #cccccc; }
+#custom-bluetooth.off { color: #555555; }
+#custom-bluetooth.on {
+  color: #2b2b2b;
+  background: #ffffff;
+}
+
+/* Portapapeles */
+#custom-clipboard {
+  color: #cccccc;
+  padding: 0 4px;
+}
+#custom-clipboard:hover { color: #ffffff; }
+
+/* Idioma */
+#custom-lang {
+  padding: 0 4px;
+  color: #cccccc;
+}
+#custom-lang.other { color: #888888; }
+#custom-lang:hover { color: #ffffff; }
+
+/* Notificaciones: sin iconos; con notificación sin leer → bloque blanco;
+   DND / inhibido → gris apagado */
+#custom-notifications {
+  color: #cccccc;
+  padding: 0 4px;
+}
+#custom-notifications.notification,
+#custom-notifications.inhibited-notification {
+  color: #2b2b2b;
+  background: #ffffff;
+}
+#custom-notifications.notification:hover,
+#custom-notifications.inhibited-notification:hover {
+  color: #2b2b2b;
+  background: #ffffff;
+}
+#custom-notifications.dnd-none,
+#custom-notifications.dnd-notification,
+#custom-notifications.dnd-inhibited-none,
+#custom-notifications.dnd-inhibited-notification { color: #555555; }
+#custom-notifications:hover { color: #ffffff; }
+
+/* --- BANDEJA DEL SISTEMA: transparente, sin bordes ni sombras, pequeño espaciado --- */
+#tray {
+  padding: 0 4px;
+  margin-right: 0;
+  border-right: none;
+  background: transparent;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+}
+
+/* --- TOOLTIPS: rectangulares, planos, fondo oscuro sólido, borde fino --- */
+tooltip {
+  background: #2b2b2b;
+  color: #ffffff;
+  border: 1px solid #555555;
+  border-radius: 0;
+  padding: 6px 10px;
+  box-shadow: none;
+}

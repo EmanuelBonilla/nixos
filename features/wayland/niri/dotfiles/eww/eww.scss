@@ -1,0 +1,138 @@
+* {
+  all: unset;
+  font-family: "Maple Mono NF", monospace;
+  font-size: 12px;
+  color: #cccccc;
+}
+
+.dismiss-backdrop {
+  background-color: transparent;
+}
+
+.popup {
+  background-color: #2b2b2b;
+  border: 1px solid #444444;
+  border-radius: 0;
+  padding: 8px 10px;
+  box-shadow: none;
+}
+
+.popup-wide {
+  min-width: 280px;
+}
+
+.section {
+  color: #888888;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+
+.sub {
+  color: #888888;
+  font-size: 10px;
+}
+
+.row-label {
+  color: #cccccc;
+  font-size: 10px;
+}
+
+.action {
+  padding: 5px 8px;
+  border-radius: 0;
+  background-color: #3c3c3c;
+  transition: none;
+
+  &:hover {
+    background-color: #ffffff;
+  }
+
+  label {
+    color: #cccccc;
+  }
+
+  &:hover label {
+    color: #2b2b2b;
+  }
+}
+
+.power-btn {
+  padding: 7px 10px;
+
+  .power-icon {
+    font-size: 14px;
+    min-width: 18px;
+    color: #cccccc;
+  }
+
+  .power-label {
+    color: #cccccc;
+  }
+
+  &:hover .power-icon,
+  &:hover .power-label {
+    color: #2b2b2b;
+  }
+
+  &.poweroff:hover {
+    background-color: #ffffff;
+  }
+}
+
+.net-btn {
+  padding: 4px 8px;
+  border-radius: 0;
+
+  &:hover {
+    background-color: #3c3c3c;
+  }
+
+  &:hover label {
+    color: #ffffff;
+  }
+}
+
+.mini-btn {
+  padding: 2px 6px;
+  border-radius: 0;
+  min-width: 18px;
+
+  &:hover {
+    background-color: #3c3c3c;
+  }
+
+  label {
+    color: #888888;
+    font-size: 12px;
+  }
+
+  &:hover label {
+    color: #ffffff;
+  }
+}
+
+.bt-row {
+  min-height: 0;
+}
+
+scale {
+  trough {
+    background-color: #444444;
+    border-radius: 0;
+    min-height: 6px;
+  }
+
+  highlight {
+    background-color: #ffffff;
+    border-radius: 0;
+  }
+
+  slider {
+    background-color: #cccccc;
+    border-radius: 0;
+    min-width: 10px;
+    min-height: 10px;
+  }
+}

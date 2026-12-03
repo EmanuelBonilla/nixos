@@ -1,0 +1,265 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 43,
+  "margin-top": 0,
+  "spacing": 0,
+
+  "custom/logo": {
+    "format": "",
+    "tooltip": true,
+    "tooltip-format": "System · click: power menu\nMod+Space: applications",
+    "on-click": "~/.config/eww/scripts/toggle.sh power-menu"
+  },
+
+  "group/workspaces": {
+    "orientation": "horizontal",
+    "modules": [
+      "custom/ws#1",
+      "custom/ws#2",
+      "custom/ws#3",
+      "custom/ws#4",
+      "custom/ws#5",
+      "custom/ws#6",
+      "custom/ws#7",
+      "custom/ws#8",
+      "custom/ws#9"
+    ]
+  },
+
+  "group/stats": {
+    "orientation": "horizontal",
+    "modules": [
+      "cpu",
+      "memory",
+      "disk",
+      "temperature",
+      "custom/gpu",
+      "battery"
+    ]
+  },
+
+  "custom/ws#1": {
+    "exec": "~/.config/waybar/scripts/ws-slot.sh 1",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "~/.config/waybar/scripts/ws-focus.sh 1"
+  },
+
+  "custom/ws#2": {
+    "exec": "~/.config/waybar/scripts/ws-slot.sh 2",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "~/.config/waybar/scripts/ws-focus.sh 2"
+  },
+
+  "custom/ws#3": {
+    "exec": "~/.config/waybar/scripts/ws-slot.sh 3",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "~/.config/waybar/scripts/ws-focus.sh 3"
+  },
+
+  "custom/ws#4": {
+    "exec": "~/.config/waybar/scripts/ws-slot.sh 4",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "~/.config/waybar/scripts/ws-focus.sh 4"
+  },
+
+  "custom/ws#5": {
+    "exec": "~/.config/waybar/scripts/ws-slot.sh 5",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "~/.config/waybar/scripts/ws-focus.sh 5"
+  },
+
+  "custom/ws#6": {
+    "exec": "~/.config/waybar/scripts/ws-slot.sh 6",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "~/.config/waybar/scripts/ws-focus.sh 6"
+  },
+
+  "custom/ws#7": {
+    "exec": "~/.config/waybar/scripts/ws-slot.sh 7",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "~/.config/waybar/scripts/ws-focus.sh 7"
+  },
+
+  "custom/ws#8": {
+    "exec": "~/.config/waybar/scripts/ws-slot.sh 8",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "~/.config/waybar/scripts/ws-focus.sh 8"
+  },
+
+  "custom/ws#9": {
+    "exec": "~/.config/waybar/scripts/ws-slot.sh 9",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "~/.config/waybar/scripts/ws-focus.sh 9"
+  },
+
+  "niri/window": {
+    "format": "{title}",
+    "max-length": 48,
+    "separate-outputs": true,
+    "icon": false,
+    "expand": true,
+    "align": 0.5,
+    "rewrite": {
+      "(.*) — Zen Browser": "$1",
+      "(.*) - Cursor": "$1",
+      "(.*) - kitty": "$1"
+    }
+  },
+
+  "mpris": {
+    "format": "{dynamic}",
+    "format-paused": "{dynamic}",
+    "format-playing": "{dynamic}",
+    "format-stopped": "",
+    "max-length": 28,
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-click-middle": "playerctl previous",
+    "tooltip-format": "{player} · {artist}\n{title}"
+  },
+
+  "clock": {
+    "interval": 1,
+    "format": "{0:%d.%m.%Y %H:%M:%S}",
+    "tooltip-format": "{0:%d.%m.%Y %H:%M:%S}",
+    "on-click-right": "gnome-calendar 2>/dev/null || true"
+  },
+
+  "custom/airplane": {
+    "exec": "~/.config/waybar/scripts/airplane-status.sh",
+    "return-type": "json",
+    "interval": 3,
+    "on-click": "~/.config/eww/scripts/toggle.sh wifi-popup"
+  },
+
+  "cpu": {
+    "interval": 2,
+    "states": {
+      "critical": 90
+    },
+    "format": "CPU {usage}%",
+    "tooltip-format": "CPU: {usage}%\nLoad: {load}",
+    "on-click": "kitty -e btop 2>/dev/null || kitty -e htop"
+  },
+
+  "memory": {
+    "interval": 2,
+    "states": {
+      "critical": 90
+    },
+    "format": "RAM {percentage}%",
+    "tooltip-format": "RAM {used:0.1f}G / {total:0.1f}G ({percentage}%)"
+  },
+
+  "disk": {
+    "interval": 30,
+    "path": "/",
+    "unit": "GiB",
+    "states": {
+      "critical": 90
+    },
+    "format": "DISK {percentage_used}%",
+    "tooltip-format": "{specific_used:0.1f}G / {specific_total:0.1f}G ({specific_free:0.1f}G libres)",
+    "on-click": "kitty -e btop 2>/dev/null || kitty -e htop"
+  },
+
+  "temperature": {
+    "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+    "input-filename": "temp1_input",
+    "critical-threshold": 85,
+    "format": "TEMP {temperatureC}°",
+    "format-critical": "TEMP {temperatureC}°"
+  },
+
+  "custom/gpu": {
+    "exec": "~/.config/waybar/scripts/gpu.sh",
+    "return-type": "json",
+    "interval": 3,
+    "tooltip": true
+  },
+
+  "battery": {
+    "bat": "BAT0",
+    "adapter": "ADP0",
+    "interval": 30,
+    "states": {
+      "warning": 30,
+      "critical": 10
+    },
+    "format": "BAT {capacity}%",
+    "format-charging": "BAT {capacity}%",
+    "format-plugged": "BAT {capacity}%",
+    "format-full": "BAT 100%",
+    "tooltip-format": "{timeTo} · {power:0.1f}W"
+  },
+
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "BRI {percent}%",
+    "on-click": "~/.config/eww/scripts/toggle.sh brightness-popup",
+    "on-scroll-up": "~/.config/waybar/scripts/brightness-step.sh up 5",
+    "on-scroll-down": "~/.config/waybar/scripts/brightness-step.sh down 5"
+  },
+
+  "custom/volume": {
+    "exec": "~/.config/waybar/scripts/audio-status.sh",
+    "return-type": "json",
+    "interval": 2,
+    "on-click": "~/.config/eww/scripts/toggle.sh audio-popup",
+    "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"
+  },
+
+  "custom/bluetooth": {
+    "exec": "~/.config/waybar/scripts/bluetooth-status.sh",
+    "return-type": "json",
+    "interval": 3,
+    "on-click": "~/.config/eww/scripts/toggle.sh bt-popup"
+  },
+
+  "custom/network": {
+    "exec": "~/.config/waybar/scripts/network-status.sh",
+    "return-type": "json",
+    "interval": 3,
+    "on-click": "~/.config/eww/scripts/toggle.sh wifi-popup"
+  },
+
+  "custom/clipboard": {
+    "exec": "~/.config/waybar/scripts/clipboard-status.sh",
+    "return-type": "json",
+    "interval": 3,
+    "on-click": "~/.config/eww/scripts/toggle.sh clipboard-popup"
+  },
+
+  "custom/lang": {
+    "exec": "~/.config/waybar/scripts/lang-status.sh",
+    "return-type": "json",
+    "interval": 1,
+    "tooltip": true,
+    "on-click": "niri msg action switch-layout next"
+  },
+
+  "custom/notifications": {
+    "exec": "~/.config/waybar/scripts/notifications-status.sh",
+    "return-type": "json",
+    "interval": 3,
+    "on-click": "~/.config/waybar/scripts/notifications-menu.sh #RX#",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+
+  "tray": {
+    "icon-size": 17,
+    "spacing": 10
+  }
+}

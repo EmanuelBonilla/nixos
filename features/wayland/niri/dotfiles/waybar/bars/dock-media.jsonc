@@ -1,0 +1,11 @@
+{
+  "name": "dock-media",
+  "margin-left": 0,
+  "margin-right": 0,
+  "modules-left": [],
+  "modules-center": [
+    "mpris",
+    "clock"
+  ],
+  "modules-right": []
+}

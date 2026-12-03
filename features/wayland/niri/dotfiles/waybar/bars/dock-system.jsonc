@@ -1,0 +1,26 @@
+{
+  "name": "dock-system",
+  "layer": "top",
+  "position": "top",
+  "height": 43,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "spacing": 0,
+  "exclusive": true,
+  "modules-left": [
+    "custom/logo",
+    "custom/ws#1",
+    "custom/ws#2",
+    "custom/ws#3",
+    "cpu",
+    "memory",
+    "disk",
+    "temperature",
+    "custom/gpu",
+    "battery",
+    "niri/window"
+  ],
+  "modules-center": [],
+  "modules-right": []
+}

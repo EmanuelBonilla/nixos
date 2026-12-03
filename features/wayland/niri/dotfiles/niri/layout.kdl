@@ -1,0 +1,46 @@
+// Window layout / gaps / borders / shadows.
+// https://niri-wm.github.io/niri/Configuration:-Layout
+layout {
+    gaps 0
+
+    center-focused-column "never"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+
+    // Thin border instead of the thick focus ring.
+    focus-ring {
+        off
+    }
+
+    border {
+        on
+        width 2
+
+        active-color "#FFFFFF"
+        inactive-color "#3A3A3A"
+        urgent-color "#D96C6C"
+
+        // Subtle white gradient on the focused window.
+        active-gradient from="#FFFFFF" to="#BDBDBD" angle=45
+    }
+
+    shadow {
+        off
+    }
+
+    struts {
+        // top 0
+        // bottom 0
+    }
+}
+
+// Overview (Mod+O) backdrop.
+overview {
+    backdrop-color "#2b2b2b"
+}

@@ -1,0 +1,33 @@
+// Startup processes and misc session settings.
+
+spawn-at-startup "niri-float-sticky"
+
+// EWW popups (waybar icons)
+spawn-sh-at-startup "eww daemon"
+
+// Status bar (~ expanded via shell)
+spawn-sh-at-startup "bash ~/.config/waybar/launch.sh &"
+
+// cliphist: persist clipboard history (requires wl-clipboard)
+spawn-sh-at-startup "wl-paste --watch cliphist store"
+
+// Blueman: hide tray icon (Waybar 0.15 has no tray filter)
+spawn-sh-at-startup "bash ~/.config/niri/scripts/hide-tray-icons.sh"
+
+// Wallpaper from ~/.config/niri/.env (WALLPAPER), or bg.png if missing
+spawn-sh-at-startup "bash ~/.config/niri/scripts/wallpaper.sh"
+
+hotkey-overlay {
+    // skip-at-startup
+}
+
+// Better borders/shadows with apps that support SSD.
+prefer-no-csd
+
+// Screenshots (Print / Mod+Shift+S interactive selector).
+screenshot-path "~/Pictures/screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+animations {
+    // off
+    // slowdown 3.0
+}
