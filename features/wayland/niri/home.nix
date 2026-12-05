@@ -23,8 +23,9 @@
   services.swaync = {
     enable = true;
     settings = {
-      timeout = 0;
-      timeout-low = 0;
+      # Timeout in seconds
+      timeout = 5;
+      timeout-low = 3;
       timeout-critical = 0;
       widgets = [ "title" "dnd" "notifications" ];
     };
