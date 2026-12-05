@@ -57,9 +57,13 @@ in
 
   hardware.nvidia = {
     modesetting.enable = true;
-    open = true;
+    open = false;
     powerManagement.enable = true;
   };
+
+  boot.extraModprobeConfig = ''
+    options nvidia NVreg_EnableGpuFirmware=0
+  '';
 
   hardware.nvidia.prime = {
     offload = {
