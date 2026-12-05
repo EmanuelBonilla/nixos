@@ -107,7 +107,7 @@
     "max-length": 48,
     "separate-outputs": true,
     "icon": false,
-    "expand": true,
+    "icon-spacing": 0,
     "align": 0.5,
     "rewrite": {
       "(.*) — Zen Browser": "$1",
@@ -116,16 +116,16 @@
     }
   },
 
-  "mpris": {
-    "format": "{dynamic}",
-    "format-paused": "{dynamic}",
-    "format-playing": "{dynamic}",
-    "format-stopped": "",
-    "max-length": 28,
+  "custom/media": {
+    "exec": "/etc/nixos/features/wayland/niri/dotfiles/waybar/scripts/media-status.sh",
+    "return-type": "json",
+    "interval": 1,
+    "min-length": 24,
+    "max-length": 24,
+    "align": 0,
     "on-click": "playerctl play-pause",
     "on-click-right": "playerctl next",
-    "on-click-middle": "playerctl previous",
-    "tooltip-format": "{player} · {artist}\n{title}"
+    "on-click-middle": "playerctl previous"
   },
 
   "clock": {
@@ -242,9 +242,9 @@
   },
 
   "custom/lang": {
-    "exec": "~/.config/waybar/scripts/lang-status.sh",
+    "exec": "stdbuf -oL ~/.config/waybar/scripts/lang-status.sh",
     "return-type": "json",
-    "interval": 1,
+    "markup": "pango",
     "tooltip": true,
     "on-click": "niri msg action switch-layout next"
   },

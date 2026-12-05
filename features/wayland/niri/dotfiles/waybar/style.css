@@ -61,7 +61,7 @@ window#waybar {
 }
 
 /* --- Estilo general de TODOS los módulos: solo texto, sin fondo --- */
-#mpris,
+#custom-media,
 #clock,
 #cpu,
 #memory,
@@ -164,7 +164,7 @@ window#waybar {
   color: #ffffff;
   background: transparent;
   font-weight: 500;
-  padding: 0 6px;
+  padding: 0;
   margin: 0;
   min-width: 0;
 }
@@ -173,21 +173,22 @@ window#waybar {
   -GtkLabel-xalign: 0.5;
   color: #ffffff;
   background: transparent;
+  padding: 0;
+  margin: 0;
 }
 
-/* --- REPRODUCTOR MPRIS --- */
-#mpris {
-  color: #cccccc; /* mismo color que el resto de módulos */
+/* --- MÚSICA: duración y título, siempre visible --- */
+#custom-media {
+  color: #cccccc;
   padding: 0 4px;
 }
 
-#mpris.paused {
+#custom-media.paused {
   color: #888888;
 }
 
-#mpris.stopped {
+#custom-media.stopped {
   color: #555555;
-  background-color: #444444; /* espacio vacío (nada sonando): color distinto */
   padding: 0 4px;
 }
 
@@ -201,7 +202,6 @@ window#waybar {
 
 /* --- SEPARADORES VERTICALES DUROS DE 1px ENTRE MÓDULOS --- */
 .modules-left #group-stats > widget:not(:last-child) label,
-.modules-center > widget:not(:last-child) label,
 .modules-right > widget:not(:last-child) label {
   border-right: 1px solid #444444;
   padding-right: 4px;

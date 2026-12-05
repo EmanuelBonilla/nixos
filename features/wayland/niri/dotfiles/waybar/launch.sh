@@ -21,4 +21,14 @@ fi
 
 pkill waybar 2>/dev/null || true
 sleep 0.15
+
+# Caps Lock is read via evdev. If this session does not have the input
+# group yet, sg adds it without a logout.
+me=$(id -un)
+if ! id -nG | grep -qw input \
+  && command -v sg >/dev/null 2>&1 \
+  && getent group input | awk -F: -v u="$me" 'BEGIN{e=1} {n=split($4,a,","); for(i=1;i<=n;i++) if(a[i]==u) e=0} END{exit e}'
+then
+  exec sg input -c "exec waybar -c $(printf '%q' "$OUT") -s $(printf '%q' "$STYLE")"
+fi
 exec waybar -c "$OUT" -s "$STYLE"

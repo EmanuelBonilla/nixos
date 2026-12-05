@@ -6,6 +6,7 @@
     home = "/home/anthe";
     extraGroups = [
       "wheel"
+      "input"
     ];
   };
 }

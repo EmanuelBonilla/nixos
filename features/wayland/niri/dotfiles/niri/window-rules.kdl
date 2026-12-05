@@ -16,11 +16,11 @@ window-rule {
 }
 
 // Kitty only: soft opacity + don't draw border as a solid rect behind glass.
-// window-rule {
-//     match app-id=r#"^kitty$"#
-//     opacity 0.8
-//     draw-border-with-background false
-// }
+window-rule {
+    match app-id=r#"^kitty$"#
+    opacity 0.9
+    draw-border-with-background false
+}
 
 
 // Zen only: soft opacity + don't draw border as a solid rect behind glass.

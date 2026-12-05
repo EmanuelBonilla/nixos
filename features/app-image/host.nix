@@ -3,8 +3,20 @@
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
-      stdenv.cc.cc.lib
+      libGL
+      xorg.libX11
+      xorg.libXcursor
+      xorg.libXrandr
+      gtk3
+      glib
+      cairo
+      pango
+      gdk-pixbuf
+      harfbuzz
+      fontconfig
+      stdenv.cc.cc
       zlib
+      udev
       openssl
     ];
   };

@@ -16,7 +16,7 @@
   ],
   "modules-center": ["niri/window"],
   "modules-right": [
-    "mpris",
+    "custom/media",
     "tray",
     "backlight",
     "custom/volume",

@@ -4,7 +4,7 @@
   "margin-right": 0,
   "modules-left": [],
   "modules-center": [
-    "mpris",
+    "custom/media",
     "clock"
   ],
   "modules-right": []
