@@ -160,7 +160,7 @@ window#waybar {
   border-left: 1px solid #444444;
 }
 
-#window {
+#custom-window {
   color: #ffffff;
   background: transparent;
   font-weight: 500;
@@ -169,12 +169,16 @@ window#waybar {
   min-width: 0;
 }
 
-#window label {
+#custom-window label {
   -GtkLabel-xalign: 0.5;
   color: #ffffff;
   background: transparent;
   padding: 0;
   margin: 0;
+}
+
+#custom-media.ambient {
+  color: #cccccc;
 }
 
 /* --- MÚSICA: duración y título, siempre visible --- */

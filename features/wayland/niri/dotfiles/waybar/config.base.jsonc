@@ -102,18 +102,13 @@
     "on-click": "~/.config/waybar/scripts/ws-focus.sh 9"
   },
 
-  "niri/window": {
-    "format": "{title}",
+  "custom/window": {
+    "exec": "/etc/nixos/features/wayland/niri/dotfiles/waybar/scripts/window-status.sh",
+    "return-type": "json",
+    "interval": 1,
     "max-length": 48,
-    "separate-outputs": true,
-    "icon": false,
-    "icon-spacing": 0,
     "align": 0.5,
-    "rewrite": {
-      "(.*) — Zen Browser": "$1",
-      "(.*) - Cursor": "$1",
-      "(.*) - kitty": "$1"
-    }
+    "tooltip": true
   },
 
   "custom/media": {

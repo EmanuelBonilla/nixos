@@ -19,7 +19,7 @@
     "temperature",
     "custom/gpu",
     "battery",
-    "niri/window"
+    "custom/window"
   ],
   "modules-center": [],
   "modules-right": []

@@ -14,7 +14,7 @@
     "group/workspaces",
     "group/stats"
   ],
-  "modules-center": ["niri/window"],
+  "modules-center": ["custom/window"],
   "modules-right": [
     "custom/media",
     "tray",

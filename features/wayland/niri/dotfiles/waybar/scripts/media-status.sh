@@ -35,8 +35,13 @@ while IFS='|' read -r name st; do
 done < <(playerctl -a metadata --format '{{playerName}}|{{status}}' 2>/dev/null || true)
 
 if [[ -z "$player" ]]; then
-  printf -v idle '%-*s' "$width" "-----"
-  emit "$idle" "stopped" "Nada reproduciéndose"
+  elapsed=$(LC_TIME=C date +%H:%M)
+  title="ambient"
+  gap=2
+  pad=$((width - ${#elapsed} - ${#title}))
+  ((pad < gap)) && pad=$gap
+  printf -v text '%s%*s%s' "$elapsed" "$pad" "" "$title"
+  emit "$text" "ambient" "Nothing playing"
   exit 0
 fi
 
